@@ -1,24 +1,10 @@
 
-                        <!DOCTYPE html>
-                        <html lang="en">
-                        <head>
-                            <meta charset="UTF-8">
-                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
-              <style>
-                body {
-                  background-color: white; /* Ensure the iframe has a white background */
-                }
-
-                
-              </style>
-                        </head>
-                        <body>
-                            <!DOCTYPE html>
+       <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>عيادة الأسنان 2026 — v16.23</title>
+<title>عيادة الأسنان 2026 — v16.34</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"Segoe UI",Roboto,Tahoma,sans-serif;background:#e8eef5;direction:rtl;text-align:right;padding-bottom:70px;color:#1a2332}
@@ -90,12 +76,16 @@ button,a,input,select,textarea{font-family:inherit;-webkit-tap-highlight-color:t
 .toggle-btn{flex:1;padding:8px;border:2px solid #9db8d8;border-radius:8px;background:#fff;color:#0d2a52;font-weight:700;font-size:12px;text-align:center}
 .toggle-btn.active{background:#0d2a52;color:#fff;border-color:#0d2a52}
 .grid-title{margin:12px 0 6px;font-size:13px;font-weight:800;color:#0d2a52}
+.det{font-size:11px;margin-top:6px;line-height:1.7;border-top:1px dashed #d4dde9;padding-top:6px}
+.det .plus{color:#0a7d2e;font-weight:700;display:block}
+.det .minus{color:#c8102e;font-weight:700;display:block}
+.det .total{color:#0d2a52;font-weight:800;display:block;margin-top:4px;font-size:12px}
 @media(max-width:600px){.g2,.fg{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="hdr"><div class="hdr-top">
-<div class="hdr-title"><span>🦷 عيادة الأسنان</span><span class="badge">v16.23</span>
+<div class="hdr-title"><span>🦷 عيادة الأسنان</span><span class="badge">v16.34</span>
 <select id="sel-year" style="font-size:13px;font-weight:800;background:#ffc400;color:#0d2a52;border:none;border-radius:10px;padding:3px 8px" onchange="changeYear(this.value)"><option value="2025">2025</option><option value="2026" selected>2026</option></select></div>
 <span style="font-size:11px;opacity:.95">نظام فوري متزامن</span>
 </div><div class="hdr-nav">
@@ -129,24 +119,25 @@ button,a,input,select,textarea{font-family:inherit;-webkit-tap-highlight-color:t
 <div id="p-lbl" style="margin-top:6px;font-size:11px;font-weight:800;color:#b45309"></div></div>
 <div class="ct">💰 إجمالي المقبوض: <span class="nm" id="s-tot">0</span><br>🛡️ محجوزات الصناديق (ضمان + مخبر): <span class="nm" id="s-res" style="color:#fcd34d">0</span><br>🦷 ODF للطبيب مباشرة: <span class="nm" id="s-odfd" style="color:#ede4ff">0</span><br>🏦 رقم الأعمال الخاضع: <span class="nm" id="s-gross">0</span><br>📉 ضرائب + كازنوس: <span class="nm" id="s-ded" style="color:#fca5a5">0</span><br>✅ الصافي للتوزيع: <span class="nm" id="s-net">0</span></div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px">
-<div class="bc" style="border-right:6px solid #0a7d2e;background:#d6f5dd"><h4 style="color:#0a7d2e">🏆 أرباح العيادة (<span id="s-prof-pct">50</span>%)</h4><p style="font-size:24px;font-weight:800;color:#0a7d2e" id="s-profit">0</p></div>
-<div class="bc" style="border-right:6px solid #b45309;background:#fff4e6"><h4 style="color:#b45309">🏢 تكاليف العيادة (<span id="s-cost-pct">50</span>%)</h4><p style="font-size:24px;font-weight:800;color:#b45309" id="s-cost">0</p></div>
+<div class="bc" style="border-right:6px solid #0a7d2e;background:#d6f5dd"><h4 style="color:#0a7d2e">🏆 أرباح العيادة (<span id="s-prof-pct">50</span>%)</h4><p style="font-size:24px;font-weight:800;color:#0a7d2e" id="s-profit">0</p><div class="det" id="det-profit"></div></div>
+<div class="bc" style="border-right:6px solid #b45309;background:#fff4e6"><h4 style="color:#b45309">🏢 تكاليف العيادة (<span id="s-cost-pct">50</span>%)</h4><p style="font-size:24px;font-weight:800;color:#b45309" id="s-cost">0</p><div class="det" id="det-cost"></div></div>
 <div class="bc" style="border-right:6px solid #b45309;background:#fffaf0"><h4 style="color:#b45309">🦷 أرباح Prothèses</h4><p style="font-size:24px;font-weight:800;color:#b45309" id="s-proth">0</p></div>
 <div class="bc" style="border-right:6px solid #6d28d9;background:#ede4ff"><h4 style="color:#6d28d9">🦷 ODF للطبيب</h4><p style="font-size:24px;font-weight:800;color:#6d28d9" id="s-odf-card">0</p></div>
-<div class="bc" style="border-right:6px solid #00798a;background:#cdf3f7"><h4 style="color:#00798a">💰 رصيد الطبيب</h4><p style="font-size:24px;font-weight:800;color:#00798a" id="s-doc">0</p></div>
-<div class="bc" style="border-right:6px solid #b45309;background:#fffaf0"><h4 style="color:#b45309">🛡️ صندوق الضمان</h4><p style="font-size:24px;font-weight:800;color:#b45309" id="s-warr">0</p></div></div>
+<div class="bc" style="border-right:6px solid #00798a;background:#cdf3f7"><h4 style="color:#00798a">💰 رصيد الطبيب</h4><p style="font-size:24px;font-weight:800;color:#00798a" id="s-doc">0</p><div class="det" id="det-doc"></div></div>
+<div class="bc" style="border-right:6px solid #b45309;background:#fffaf0"><h4 style="color:#b45309">🛡️ صندوق الضمان</h4><p style="font-size:24px;font-weight:800;color:#b45309" id="s-warr">0</p><div class="det" id="det-warr"></div></div></div>
 <div class="bc" id="res-card" style="border-right:8px solid #0a7d2e;background:#d6f5dd;padding:15px;text-align:center;margin-bottom:15px">
 <div style="font-size:14px;font-weight:800;color:#0d2a52">💰 الخزان الأم — المصاريف العامة</div>
 <div style="font-size:12px;color:#3a4658;margin:4px 0">ميزانية (<span id="s-res-pct">50</span>%): <b id="s-res-budget">0</b> + تحويلات واردة: <b id="s-res-tin">0</b></div>
+<div style="font-size:12px;color:#3a4658;margin:4px 0">− تحويلات صادرة: <b id="s-res-tout" style="color:#c8102e">0</b></div>
 <div style="font-size:12px;color:#3a4658;margin:4px 0">المتاح: <b id="s-res-avail">0</b> − الموزّع: <b id="s-res-alloc">0</b></div>
 <div style="font-size:30px;font-weight:900" id="s-res-bal">0 دج</div>
 <div style="font-size:11px;color:#5a6678" id="s-res-status">⚖️ متوازن</div></div>
 <div class="bg">
-<div class="bc" style="border-right:5px solid #92400e"><h4>🏦 القروض</h4><p style="font-size:16px;font-weight:800;color:#92400e" id="s-loan">0</p><p>مسدد: <b id="s-loan-p">0</b> | باقي: <b style="color:#c8102e" id="s-loan-r">0</b></p></div>
+<div class="bc" style="border-right:5px solid #92400e"><h4>🏦 القروض</h4><p style="font-size:16px;font-weight:800;color:#92400e" id="s-loan">0</p><p>مسدد: <b id="s-loan-p">0</b> | باقي: <b style="color:#c8102e" id="s-loan-r">0</b></p><div class="det" id="det-loan"></div></div>
 <div class="bc" style="border-right:5px solid #c2410c"><h4 style="color:#c2410c">🦷 المخابر</h4><p style="font-size:16px;font-weight:800;color:#c2410c" id="s-lab2">0</p><p>مسدد: <b id="s-lab-p">0</b> | باقي: <b style="color:#c8102e" id="s-lab-r">0</b></p></div>
-<div class="bc" style="border-right:5px solid #0a7d2e"><h4>👨‍⚕️ الطبيب</h4><p style="font-size:16px;font-weight:800;color:#0a7d2e" id="s-doc2">0</p><p>سحوبات: <b style="color:#c8102e" id="s-doc-dr">0</b> | صافي: <b style="color:#00798a" id="s-doc-net">0</b></p></div>
-<div class="bc" style="border-right:5px solid #00798a"><h4>🧪 مستلزمات (<span id="s-sp">50</span>%)</h4><p style="font-size:16px;font-weight:800;color:#00798a" id="s-supp">0</p><p>مصروف: <b id="s-supp-e">0</b> | متبقٍ: <b style="color:#00798a" id="s-supp-r">0</b></p></div>
-<div class="bc" style="border-right:5px solid #c2410c"><h4>💡 مصاريف عامة (<span id="s-op">50</span>%)</h4><p style="font-size:16px;font-weight:800;color:#c2410c" id="s-other">0</p><p>موزّع: <b id="s-other-a">0</b></p></div></div>
+<div class="bc" style="border-right:5px solid #0a7d2e"><h4>👨‍⚕️ الطبيب</h4><p style="font-size:16px;font-weight:800;color:#0a7d2e" id="s-doc2">0</p><p>سحوبات: <b style="color:#c8102e" id="s-doc-dr">0</b> | صافي: <b style="color:#00798a" id="s-doc-net">0</b></p><div class="det" id="det-doc2"></div></div>
+<div class="bc" style="border-right:5px solid #00798a"><h4>🧪 مستلزمات (<span id="s-sp">50</span>%)</h4><p style="font-size:16px;font-weight:800;color:#00798a" id="s-supp">0</p><p>مصروف: <b id="s-supp-e">0</b> | متبقٍ: <b style="color:#00798a" id="s-supp-r">0</b></p><div class="det" id="det-supp"></div></div>
+<div class="bc" style="border-right:5px solid #c2410c"><h4>💡 مصاريف عامة (<span id="s-op">50</span>%)</h4><p style="font-size:16px;font-weight:800;color:#c2410c" id="s-other">0</p><p>موزّع: <b id="s-other-a">0</b></p><div class="det" id="det-other"></div></div></div>
 <div class="grid-title">📒 الحسابات الفرعية للخزان الأم (مجموعها = الموزّع بالضبط)</div>
 <div class="bg" id="sub-grid"></div>
 <div class="grid-title">📉 ضرائب وCASNOS — تراكمي يُسدّد آخر السنة (يُخصم في السلسلة قبل التوزيع)</div>
@@ -224,9 +215,9 @@ button,a,input,select,textarea{font-family:inherit;-webkit-tap-highlight-color:t
 
 <div class="sec" id="sec-transfers" style="display:none"><div class="sec-h"><div class="sec-t">🔄 التحويلات</div></div>
 <div class="bc" style="border-right:6px solid #0a7d2e;padding:14px;margin-bottom:14px"><div style="font-weight:800;color:#0d2a52;margin-bottom:10px;font-size:15px">🔄 تحويل جديد</div>
-<div class="hint" style="margin-bottom:10px">ℹ️ التحويل حركة داخلية بين الحسابات: لا يظهر في المدفوعات، وأثره مباشر على الأرصدة.</div>
-<div class="fg"><div class="fw"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">من:</label><select id="tf-src" style="width:100%;padding:10px;border:2px solid #9db8d8;border-radius:8px;font-weight:700;background:#fff"><option value="صندوق الضمان">صندوق الضمان</option><option value="وفر المستلزمات">وفر المستلزمات</option><option value="فروقات الصندوق / بنك">فروقات الصندوق</option><option value="أرباح العيادة">أرباح العيادة</option><option value="حساب الطبيب">حساب الطبيب</option></select></div>
-<div class="fw"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">إلى:</label><select id="tf-dst" style="width:100%;padding:10px;border:2px solid #9db8d8;border-radius:8px;font-weight:700;background:#fff"><option value="صيانة">صيانة</option><option value="القروض">القروض</option><option value="المستلزمات">المستلزمات</option><option value="المصاريف العامة">المصاريف العامة</option><option value="صندوق الضمان">صندوق الضمان</option><option value="حساب الطبيب">حساب الطبيب</option></select></div>
+<div class="hint" style="margin-bottom:10px">💡 اختر «المصاريف العامة (الفائض)» لتحويل جزء من فائض الخزان الأم إلى أي حساب.</div>
+<div class="fg"><div class="fw"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">من:</label><select id="tf-src" style="width:100%;padding:10px;border:2px solid #9db8d8;border-radius:8px;font-weight:700;background:#fff"><option value="المصاريف العامة">💰 المصاريف العامة (الفائض)</option><option value="صندوق الضمان">صندوق الضمان</option><option value="وفر المستلزمات">وفر المستلزمات</option><option value="فروقات الصندوق / بنك">فروقات الصندوق / بنك</option><option value="أرباح العيادة">أرباح العيادة</option><option value="حساب الطبيب">حساب الطبيب</option></select></div>
+<div class="fw"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">إلى:</label><select id="tf-dst" style="width:100%;padding:10px;border:2px solid #9db8d8;border-radius:8px;font-weight:700;background:#fff"><option value="حساب الطبيب">👨‍⚕️ حساب الطبيب</option><option value="القروض">🏦 القروض (سداد)</option><option value="ضرائب">📜 الضرائب</option><option value="CASNOS">🏥 CASNOS</option><option value="المستلزمات">🧪 المستلزمات</option><option value="صيانة">🔧 صيانة</option><option value="صندوق الضمان">🛡️ صندوق الضمان</option></select></div>
 <div class="fw"><label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">المبلغ (دج):</label><input id="tf-amt" type="number" placeholder="أدخل المبلغ..." style="width:100%;padding:10px;border:2px solid #9db8d8;border-radius:8px;font-weight:700"></div>
 <div class="fw"><button class="ab" style="background:linear-gradient(135deg,#0a7d2e,#15a34a);margin-top:8px;font-size:15px;padding:14px" onclick="doTransfer()">✅ تنفيذ التحويل</button></div></div></div>
 <div style="font-weight:800;color:#0d2a52;margin:12px 0 8px;font-size:15px">📋 سجل الحركات:</div><div id="tf-list"></div></div>
@@ -290,7 +281,7 @@ for(var i=0;i<12;i++)D.push({ca:0,lp:0,dd:0});
 var SA_T=[{k:'ins',cat:'تأمين المحل',clr:'#b45309',bg:'#fffaf0'},{k:'car',cat:'تأمين السيارة',clr:'#c2410c',bg:'#fff4e6'},{k:'build',cat:'تكاليف العمارة',clr:'#92400e',bg:'#fef3c7'},{k:'soft',cat:'إيجار البرنامج',clr:'#6d28d9',bg:'#ede4ff'},{k:'waste',cat:'رفع القمامة',clr:'#a16207',bg:'#fef9c3'},{k:'asst',cat:'أجور المساعد',clr:'#c8102e',bg:'#ffe0e3'},{k:'maint',cat:'صيانة',clr:'#92400e',bg:'#fdecd2'},{k:'acct',cat:'محاسب',clr:'#1d5fa8',bg:'#dbeafe'}];
 var SA_D=[{k:'tax',cat:'ضرائب',clr:'#b45309',bg:'#fff0d6'},{k:'casnos',cat:'CASNOS',clr:'#00798a',bg:'#cdf3f7'}];
 var SA=SA_T.concat(SA_D);
-var _pa=null,_voiceRec=null,_voiceData=null;
+var _pa=null,_voiceRec=null,_voiceData=null,LAST_SURPLUS=0;
 
 function ask(m,f){$('conf-msg').textContent=m;$('modal-confirm').style.display='flex';_pa=f}
 function confYes(){$('modal-confirm').style.display='none';if(_pa)_pa();_pa=null}
@@ -350,6 +341,7 @@ function cMonth(m){
 
 function srcBal(src){
   if(src==='وفر المستلزمات')return suppAvail(PF,PT);
+  if(src==='المصاريف العامة')return LAST_SURPLUS;
   var tb=0,td=0,tp=0,twb=0,two=0,pp=0;
   for(var m=PF;m<=PT;m++){var c=cMonth(m),wb=wBal(m),r=D[m]||{dd:0};tb+=c.dtot;td+=(+r.dd||0);tp+=c.profitTotal;twb+=wb.base;two+=wb.out}
   if(src==='حساب الطبيب')return tb-td;
@@ -377,7 +369,7 @@ function setPeriod(){PF=+$('pf').value;if(isNaN(PF))PF=0;PT=+$('pt').value;if(is
 function setPreset(a,b){$('pf').value=a;$('pt').value=b;setPeriod()}
 
 function updSummary(){
-  var tTot=0,tRes=0,tOdfD=0,tGr=0,tTax=0,tIns=0,tNet=0,tProfit=0,tCost=0,tW=0,tO=0,tP=0,tL=0,tl=0,tDb=0,tDd=0,tSu=0,tOt=0,tLP=0,tLPd=0,tTI=0;
+  var tTot=0,tRes=0,tOdfD=0,tGr=0,tTax=0,tIns=0,tNet=0,tProfit=0,tCost=0,tW=0,tO=0,tP=0,tL=0,tl=0,tDb=0,tDd=0,tSu=0,tOt=0,tLP=0,tLPd=0,tTI=0,tTOut=0,tDocIn=0,tLoanT=0,tTaxT=0,tCasT=0;
   var cumFix=0,cumVar=0,fed={},paid={};
   SA.forEach(function(a){fed[a.k]=0;paid[a.k]=0});
   var now=new Date(),cy=now.getFullYear(),cm=now.getMonth();
@@ -390,21 +382,38 @@ function updSummary(){
     tDb+=c.dtot;tDd+=(+r.dd||0);tSu+=c.sB;tOt+=c.oB;
     tLP+=labPd(m);tLPd+=loanPd(m);
     warrFed+=wb.base;warrPaidOut+=wb.out;
+    for(var i=0;i<TF.length;i++){var t=TF[i];if(!t||t.m!==m)continue;
+      if(t.dst==='المصاريف العامة')tTI+=(t.am||0);
+      if(t.src==='المصاريف العامة'||t.src==='المصاريف العامة (الفائض)')tTOut+=(t.am||0);
+      if(t.dst==='حساب الطبيب')tDocIn+=(t.am||0);
+      if(t.dst==='القروض')tLoanT+=(t.am||0);
+      if(t.dst==='ضرائب')tTaxT+=(t.am||0);
+      if(t.dst==='CASNOS')tCasT+=(t.am||0);
+    }
     var past=(YR<cy)||(YR===cy&&m<=cm);
-    if(past){cumFix+=c.fi+c.fc+c.fb+c.fw+c.soft;fed.ins+=c.fi;fed.car+=c.fc;fed.build+=c.fb;fed.soft+=c.soft;fed.waste+=c.fw;fed.tax+=c.taxOwed;fed.casnos+=c.insOwed;if(c.oB>0){cumVar+=c.aB+c.mB+c.acB;fed.asst+=c.aB;fed.maint+=c.mB;fed.acct+=c.acB}for(var i=0;i<TF.length;i++){var t=TF[i];if(t&&t.m===m&&t.dst==='المصاريف العامة')tTI+=(t.am||0)}}
+    if(past){cumFix+=c.fi+c.fc+c.fb+c.fw+c.soft;fed.ins+=c.fi;fed.car+=c.fc;fed.build+=c.fb;fed.soft+=c.soft;fed.waste+=c.fw;fed.tax+=c.taxOwed;fed.casnos+=c.insOwed;if(c.oB>0){cumVar+=c.aB+c.mB+c.acB;fed.asst+=c.aB;fed.maint+=c.mB;fed.acct+=c.acB}}
   }
-  SA.forEach(function(a){paid[a.k]=eSum(a.cat,PF,PT)});paid.asst+=eSum('أجور موظفين إضافيين',PF,PT);
-  var docBal=tDb-tDd,totAlloc=cumFix+cumVar,avail=tOt+tTI,resBal=avail-totAlloc;
-  var ids={'s-tot':fmt(tTot),'s-res':fmt(tRes),'s-odfd':fmt(tOdfD),'s-doc':fmt(docBal),'s-odf':fmt(tO),'s-odf-card':fmt(tOdfD),'s-proth':fmt(tP),'s-warr':fmt(warrFed-warrPaidOut),'s-gross':fmt(tGr),'s-ded':fmt(tTax+tIns),'s-net':fmt(tNet),'s-profit':fmt(tProfit),'s-cost':fmt(tCost),'s-loan':fmt(tl),'s-loan-p':fmt(tLPd),'s-loan-r':fmt(Math.max(0,tl-tLPd)),'s-lab2':fmt(tL),'s-lab-p':fmt(tLP),'s-lab-r':fmt(Math.max(0,tL-tLP)),'s-doc2':fmt(tDb),'s-doc-dr':fmt(tDd),'s-doc-net':fmt(docBal),'s-supp':fmt(tSu),'s-supp-e':fmt(eSum('مستلزمات',PF,PT)),'s-supp-r':fmt(suppAvail(PF,PT)),'s-other':fmt(tOt),'s-other-a':fmt(totAlloc),'s-audit':fmt(tNet)+' (100%)','s-res-budget':fmt(tOt),'s-res-tin':fmt(tTI),'s-res-avail':fmt(avail),'s-res-alloc':fmt(totAlloc)};
+  SA.forEach(function(a){paid[a.k]+=eSum(a.cat,PF,PT)});paid.asst+=eSum('أجور موظفين إضافيين',PF,PT);
+  var docBal=tDb+tDocIn-tDd,totAlloc=cumFix+cumVar,avail=tOt+tTI-tTOut,resBal=avail-totAlloc;
+  LAST_SURPLUS=resBal;
+  var ids={'s-tot':fmt(tTot),'s-res':fmt(tRes),'s-odfd':fmt(tOdfD),'s-doc':fmt(docBal),'s-odf':fmt(tO),'s-odf-card':fmt(tOdfD),'s-proth':fmt(tP),'s-warr':fmt(warrFed-warrPaidOut),'s-gross':fmt(tGr),'s-ded':fmt(tTax+tIns),'s-net':fmt(tNet),'s-profit':fmt(tProfit),'s-cost':fmt(tCost),'s-loan':fmt(tl),'s-loan-p':fmt(tLPd+tLoanT),'s-loan-r':fmt(Math.max(0,tl-tLPd-tLoanT)),'s-lab2':fmt(tL),'s-lab-p':fmt(tLP),'s-lab-r':fmt(Math.max(0,tL-tLP)),'s-doc2':fmt(tDb+tDocIn),'s-doc-dr':fmt(tDd),'s-doc-net':fmt(docBal),'s-supp':fmt(tSu),'s-supp-e':fmt(eSum('مستلزمات',PF,PT)),'s-supp-r':fmt(suppAvail(PF,PT)),'s-other':fmt(tOt),'s-other-a':fmt(totAlloc),'s-audit':fmt(tNet)+' (100%)','s-res-budget':fmt(tOt),'s-res-tin':fmt(tTI),'s-res-tout':fmt(tTOut),'s-res-avail':fmt(avail),'s-res-alloc':fmt(totAlloc)};
   for(var k in ids){var e=$(k);if(e)e.textContent=ids[k]}
   $('s-prof-pct').textContent=R.profitPct;$('s-cost-pct').textContent=R.clinicCostPct;$('s-sp').textContent=R.suppPct;$('s-op').textContent=R.otherPct;$('s-res-pct').textContent=R.otherPct;
   var rb=$('s-res-bal'),rc=$('res-card'),rs=$('s-res-status');
   if(rb){rb.textContent=fmt(Math.abs(resBal));if(resBal>0){rb.style.color='#0a7d2e';rc.style.background='#d6f5dd';rc.style.borderColor='#0a7d2e';rs.textContent='✅ فائض'}else if(resBal===0){rb.style.color='#5a6678';rc.style.background='#dbe4ef';rc.style.borderColor='#5a6678';rs.textContent='⚖️ متوازن'}else{rb.style.color='#c8102e';rc.style.background='#ffe0e3';rc.style.borderColor='#c8102e';rs.textContent='⚠️ عجز — حوّل لتغطية'}}
   SA.forEach(function(a){var f=fed[a.k],p=paid[a.k],b=f-p;var ef=$('sf-'+a.k),ep=$('sp-'+a.k),eb=$('sb-'+a.k);if(ef)ef.textContent=fmt(f);if(ep)ep.textContent=fmt(p);if(eb){eb.textContent=fmt(Math.abs(b))+(b<0?' ⚠️':'');eb.style.color=b<0?'#c8102e':'#0a7d2e'}});
+  var detProfit=$('det-profit');if(detProfit){var h='';if(tTOut>0)h+='<span class="minus">− تحويلات صادرة: '+fmt(tTOut)+'</span>';if(h==='')h='<span style="color:#5a6678">لا تحويلات</span>';detProfit.innerHTML=h}
+  var detCost=$('det-cost');if(detCost)detCost.innerHTML='<span style="color:#5a6678">لا تحويلات مباشرة</span>';
+  var detDoc=$('det-doc');if(detDoc){var h='';if(tDocIn>0)h+='<span class="plus">+ تحويلات واردة: '+fmt(tDocIn)+'</span>';if(tDd>0)h+='<span class="minus">− سحوبات شخصية: '+fmt(tDd)+'</span>';if(h==='')h='<span style="color:#5a6678">لا تحويلات</span>';h+='<span class="total">= صافي: '+fmt(docBal)+'</span>';detDoc.innerHTML=h}
+  var detDoc2=$('det-doc2');if(detDoc2){var h='';if(tDocIn>0)h+='<span class="plus">+ تحويلات واردة: '+fmt(tDocIn)+'</span>';if(tDd>0)h+='<span class="minus">− سحوبات شخصية: '+fmt(tDd)+'</span>';if(h==='')h='<span style="color:#5a6678">لا تحويلات</span>';h+='<span class="total">= صافي: '+fmt(docBal)+'</span>';detDoc2.innerHTML=h}
+  var detWarr=$('det-warr');if(detWarr){var h='';if(warrPaidOut>0)h+='<span class="minus">− تحويلات صادرة: '+fmt(warrPaidOut)+'</span>';if(h==='')h='<span style="color:#5a6678">لا تحويلات</span>';detWarr.innerHTML=h}
+  var detLoan=$('det-loan');if(detLoan){var h='';if(tLoanT>0)h+='<span class="minus">− تحويلات سداد: '+fmt(tLoanT)+'</span>';if(h==='')h='<span style="color:#5a6678">لا تحويلات</span>';h+='<span class="total">= متبقي: '+fmt(Math.max(0,tl-tLPd-tLoanT))+'</span>';detLoan.innerHTML=h}
+  var detSupp=$('det-supp');if(detSupp){var h='',suppIn=0,suppOut=0;for(var i=0;i<TF.length;i++){var t=TF[i];if(!t||t.m<PF||t.m>PT)continue;if(t.dst==='المستلزمات')suppIn+=(t.am||0);if(t.src==='وفر المستلزمات')suppOut+=(t.am||0)}if(suppIn>0)h+='<span class="plus">+ تحويلات واردة: '+fmt(suppIn)+'</span>';if(suppOut>0)h+='<span class="minus">− تحويلات صادرة: '+fmt(suppOut)+'</span>';if(h==='')h='<span style="color:#5a6678">لا تحويلات</span>';h+='<span class="total">= متبقي: '+fmt(suppAvail(PF,PT))+'</span>';detSupp.innerHTML=h}
+  var detOther=$('det-other');if(detOther){var h='';if(tTI>0)h+='<span class="plus">+ تحويلات واردة: '+fmt(tTI)+'</span>';if(tTOut>0)h+='<span class="minus">− تحويلات صادرة: '+fmt(tTOut)+'</span>';if(h==='')h='<span style="color:#5a6678">لا تحويلات</span>';h+='<span class="total">= فائض: '+fmt(resBal)+'</span>';detOther.innerHTML=h}
   chkDeficit(resBal);renderTF()
 }
 
-function loadM(m){CM=m;var r=D[m]||{};var me=$('m-manual');if(me)me.value=r.ca>0?r.ca:'';var le=$('m-lpay');if(le)le.value=r.lp>0?r.lp:'';var de=$('m-draw');if(de)de.value=r.dd>0?r.dd:'';var mt=$('m-title');if(mt)mt.textContent='📅 '+MO[m]+' '+YR;var pm=$('py-mo');if(pm)pm.value=m;renderNav();refresh()}
+function loadM(m){CM=m;var r=D[m]||{};var me=$('m-manual');if(me)me.value=r.ca>0?r.ca:'';var le=$('m-lpay');if(le)le.value=r.lp>0?r.lp:'';var de=$('m-draw');if(de)de.value=r.dd>0?r.dd:'';var mt=$('m-title');if(mt)mt.textContent='📅 '+MO[m]+' '+YR;var pm=$('py-mo');if(pm)pm.value=m;renderNav();onMC();refresh()}
 function refresh(){try{updMonthly()}catch(e){console.error(e)}try{updSummary()}catch(e){console.error(e)}}
 
 function updMonthly(){
@@ -463,15 +472,7 @@ function onMC(){
   refresh();
 }
 
-function calcNow(){
-  try{
-    onMC();
-    var c=cMonth(CM);
-    nf('✅ إجمالي: '+fmt(c.tot)+' | صافي: '+fmt(c.net)+' | أرباح: '+fmt(c.profitTotal)+' | تكاليف: '+fmt(c.clinicCostTotal));
-  }catch(e){
-    nf('❌ '+e.message,'#c8102e');
-  }
-}
+function calcNow(){try{onMC();var c=cMonth(CM);nf('✅ إجمالي: '+fmt(c.tot)+' | صافي: '+fmt(c.net)+' | أرباح: '+fmt(c.profitTotal)+' | تكاليف: '+fmt(c.clinicCostTotal))}catch(e){nf('❌ '+e.message,'#c8102e')}}
 
 function saveMonth(){onMC();sv();nf('✅ تم حفظ '+MO[CM])}
 function changeYear(y){var n=+y||2026;if(n===YR)return;sv();YR=n;ld(YR);loadM(CM);nf('📅 '+YR)}
@@ -498,15 +499,25 @@ function doTransfer(){
   if(src===dst)return nf('⚠️ نفس الحساب','#c8102e');
   var cd=D[CM]||{ca:0,lp:0,dd:0};
   var bal=srcBal(src);
-  if(am>bal&&src!=='فروقات الصندوق / بنك')return nf('⚠️ رصيد الفترة: '+fmt(bal),'#c8102e');
+  if(src==='المصاريف العامة'){if(am>bal)return nf('⚠️ الفائض المتاح: '+fmt(bal)+' دج فقط','#c8102e')}
+  else if(am>bal&&src!=='فروقات الصندوق / بنك'){return nf('⚠️ رصيد الفترة: '+fmt(bal),'#c8102e')}
   var transferId=Date.now();
-  if(src==='حساب الطبيب'||src==='أرباح العيادة')cd.dd=(cd.dd||0)+am;
+  if(src==='أرباح العيادة'||src==='حساب الطبيب')cd.dd=(cd.dd||0)+am;
   TF.unshift({id:transferId,am:am,src:src,dst:dst,desc:src+' → '+dst,dt:new Date().toLocaleDateString('fr-DZ'),m:CM});
   D[CM]=cd;sv();$('tf-amt').value='';refresh();nf('✅ '+fmt(am)+' — سجل الحركات فقط','#0a7d2e')
 }
 
-function delTF(id){ask('حذف؟',function(){var t=null;for(var i=0;i<TF.length;i++)if(TF[i].id===id){t=TF[i];break}if(!t)return;if(t.src==='حساب الطبيب'||t.src==='أرباح العيادة'){var cd=D[t.m]||{dd:0};cd.dd=Math.max(0,(cd.dd||0)-(t.am||0));D[t.m]=cd}TF=TF.filter(function(x){return x.id!==id});sv();refresh();rPay();nf('🗑️','#c8102e')})}
-function renderTF(){var b=$('tf-list');if(!b)return;if(!TF.length){b.innerHTML='<div style="color:#5a6678;text-align:center;padding:10px">لا حركات</div>';return}var h='';for(var i=0;i<TF.length;i++){var t=TF[i],mn=t.m>=0?MO[t.m]:'—',cl='#1d5fa8';if(t.dst==='المصاريف العامة')cl='#c2410c';else if(t.dst==='حساب الطبيب')cl='#0a7d2e';else if(t.dst==='المستلزمات')cl='#00798a';h+='<div class="tx" style="border-right:6px solid '+cl+'"><b>'+t.desc+'</b> — <b>'+fmt(t.am)+'</b><br><small>'+mn+'</small> <button class="db" onclick="delTF('+t.id+')">🗑️</button></div>'}b.innerHTML=h}
+function delTF(id){
+  ask('حذف؟',function(){
+    var t=null;for(var i=0;i<TF.length;i++)if(TF[i].id===id){t=TF[i];break}
+    if(!t)return;
+    if(t.src==='أرباح العيادة'||t.src==='حساب الطبيب'){var cd=D[t.m]||{dd:0};cd.dd=Math.max(0,(cd.dd||0)-(t.am||0));D[t.m]=cd}
+    TF=TF.filter(function(x){return x.id!==id});
+    onMC();sv();refresh();renderTF();nf('🗑️ تم الحذف','#c8102e')
+  })
+}
+
+function renderTF(){var b=$('tf-list');if(!b)return;if(!TF.length){b.innerHTML='<div style="color:#5a6678;text-align:center;padding:10px">لا حركات</div>';return}var h='';for(var i=0;i<TF.length;i++){var t=TF[i],mn=t.m>=0?MO[t.m]:'—',cl='#1d5fa8';if(t.src==='المصاريف العامة')cl='#0a7d2e';else if(t.dst==='المصاريف العامة')cl='#c2410c';else if(t.dst==='حساب الطبيب')cl='#0a7d2e';else if(t.dst==='المستلزمات')cl='#00798a';else if(t.dst==='القروض')cl='#92400e';else if(t.dst==='ضرائب')cl='#b45309';else if(t.dst==='CASNOS')cl='#00798a';h+='<div class="tx" style="border-right:6px solid '+cl+'"><b>'+t.desc+'</b> — <b>'+fmt(t.am)+'</b><br><small>'+mn+'</small> <button class="db" onclick="delTF('+t.id+')">🗑️</button></div>'}b.innerHTML=h}
 function addStock(){var n=$('sk-nm').value.trim(),q=PN($('sk-qt').value),p=PN($('sk-pr').value);if(!n||q<=0||p<=0)return nf('⚠️','#c8102e');SK.push({id:Date.now(),nm:n,q:q,p:p});EX.unshift({id:Date.now()+1,m:CM,dt:new Date().toISOString().slice(0,10),cat:'مستلزمات',am:Math.round(q*p),nt:n});sv();rStk();rPay();nf('✅','#00798a');$('sk-nm').value='';$('sk-qt').value='';$('sk-pr').value=''}
 function delStk(id){ask('حذف؟',function(){SK=SK.filter(function(x){return x.id!==id});sv();rStk();nf('🗑️','#c8102e')})}
 function rStk(){var b=$('stk-body');if(!b)return;var tv=0,h='';for(var i=0;i<SK.length;i++){var s=SK[i];tv+=s.q*s.p;h+='<tr><td>'+s.nm+'</td><td style="font-weight:800">'+s.q+'</td><td>'+fmt(s.p)+'</td><td style="color:#1d5fa8;font-weight:700">'+fmt(s.q*s.p)+'</td><td><button class="db" onclick="delStk('+s.id+')">🗑️</button></td></tr>'}b.innerHTML=h||'<tr><td colspan="5" style="padding:14px;text-align:center;color:#5a6678">فارغ</td></tr>';$('stk-val').textContent=fmt(tv);$('stk-cnt').textContent=SK.length+' صنف'}
@@ -619,13 +630,7 @@ function onRate(sl){
 function applyRates(){sv();rRates();refresh();nf('✅ تم اعتماد النسب الجديدة')}
 function go(t){var S=['summary','month','sessions','catalog','loans','transfers','supplies','payments','rates','reports'];S.forEach(function(s){var e=$('sec-'+s);if(e)e.style.display=s===t?'block':'none'});document.querySelectorAll('.hdr-nav .tbtn').forEach(function(b){b.classList.remove('active')});var a=$('tab-'+t);if(a)a.classList.add('active');refresh();if(t==='payments')rPay();window.scrollTo(0,0)}
 function askReset(){$('rst-yr').textContent=YR;openModal('modal-reset')}
-function doReset(){
-  closeModal('modal-reset');
-  try{localStorage.removeItem('cd_2025');localStorage.removeItem('cd_2026')}catch(e){}
-  D=[];for(var i=0;i<12;i++)D.push({ca:0,lp:0,dd:0});
-  SS=[];LN=[];TF=[];EX=[];SK=[];
-  sv();location.reload();
-}
+function doReset(){closeModal('modal-reset');try{localStorage.removeItem('cd_2025');localStorage.removeItem('cd_2026')}catch(e){}D=[];for(var i=0;i<12;i++)D.push({ca:0,lp:0,dd:0});SS=[];LN=[];TF=[];EX=[];SK=[];sv();location.reload()}
 function svCP(){try{localStorage.setItem('cp_v7',JSON.stringify(CP))}catch(e){}}
 function ldCP(){try{var s=localStorage.getItem('cp_v7');if(s)CP=JSON.parse(s)}catch(e){}}
 function popTr(){var sel=$('se-tr');if(!sel)return;sel.innerHTML='<option value="">-- العلاج --</option>';ML.forEach(function(it){var p=CP[it.id]||0;sel.innerHTML+='<option value="'+it.id+'">'+it.n+(p>0?' ('+fmt(p)+')':'')+'</option>'})}
@@ -641,21 +646,10 @@ function boot(){
   popTr();rSess();rPro();rLoans();renderTF();rPay();rRates();rStk();rCat();
   loadM(new Date().getMonth());
   refresh();go('summary');setPeriod();
-  $('mem-int').textContent='✅ v16.23: إصلاح خطأ tot/total';
+  $('mem-int').textContent='✅ v16.34: كود نظيف';
 }
 try{boot()}catch(e){$('mem-int').textContent='❌ خطأ: '+e.message;var ez=$('err-zone');if(ez)ez.innerHTML='<div class="errbox">🚨 '+e.message+'\n'+(e.stack||'')+'</div>';console.error(e)}
 </script>
 </body>
 </html>
-
-
-              <script>
-                              var mi=+r.ca||0,total=cs.ct+mi,...
-
-return{tot:tot,...}  // ❌ tot غير معرّف! المعرّف هو total
-
-
-              </script>
-                        </body>
-                        </html>
-                    
+                
